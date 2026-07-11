@@ -39,9 +39,8 @@ public class CubeSpawner : Spawner<Cube>
         }
     }
 
-    private void HandleLifeEnded(PlatformActivatedObject platformActivatedObject)
+    private void HandleLifeEnded(Cube cube)
     {
-        var cube = (Cube)platformActivatedObject;
         CubeDestroyed?.Invoke(cube.transform.position);
 
         Release(cube);

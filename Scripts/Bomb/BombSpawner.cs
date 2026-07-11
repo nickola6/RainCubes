@@ -19,8 +19,8 @@ public class BombSpawner : Spawner<Bomb>
         bomb.LifeEnded -= HandleLifeEnded;
     }
 
-    private void HandleLifeEnded(PlatformActivatedObject platformActivatedObject)
+    private void HandleLifeEnded(Bomb bomb)
     {
-        Release((Bomb)platformActivatedObject);
+        Release(bomb);
     }
 }

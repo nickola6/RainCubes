@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using UnityEngine;
 
@@ -7,6 +8,8 @@ public class Cube : PlatformActivatedObject
 {
     private const float MinActiveLifetime = 2f;
     private const float MaxActiveLifetime = 5f;
+
+    public event Action<Cube> LifeEnded;
 
     private CubeColorEffect _colorEffect;
 
@@ -24,10 +27,15 @@ public class Cube : PlatformActivatedObject
         _colorEffect.ResetColor();
     }
 
+    public override void ForceLifeEnded()
+    {
+        LifeEnded?.Invoke(this);
+    }
+
     protected override void OnActivated()
     {
         _colorEffect.ApplyRandomColor();
-        float lifetime = Random.Range(MinActiveLifetime, MaxActiveLifetime);
+        float lifetime = UnityEngine.Random.Range(MinActiveLifetime, MaxActiveLifetime);
 
         StartCoroutine(LifeRoutine(lifetime));
     }
@@ -38,6 +46,6 @@ public class Cube : PlatformActivatedObject
 
         yield return wait;
 
-        NotifyLifeEnded();
+        LifeEnded?.Invoke(this);
     }
 }

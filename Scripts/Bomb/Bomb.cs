@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 [RequireComponent(typeof(BombFadeEffect))]
@@ -6,6 +7,8 @@ public class Bomb : PlatformActivatedObject
 {
     [SerializeField] private float _minFadeTime = 2f;
     [SerializeField] private float _maxFadeTime = 5f;
+
+    public event Action<Bomb> LifeEnded;
 
     private BombFadeEffect _fadeEffect;
     private BombExplosion _explosion;
@@ -25,16 +28,20 @@ public class Bomb : PlatformActivatedObject
         _fadeEffect.ResetAppearance();
     }
 
+    public override void ForceLifeEnded()
+    {
+        LifeEnded?.Invoke(this);
+    }
+
     protected override void OnActivated()
     {
-        float fadeTime = Random.Range(_minFadeTime, _maxFadeTime);
+        float fadeTime = UnityEngine.Random.Range(_minFadeTime, _maxFadeTime);
         _fadeEffect.StartFading(fadeTime, HandleFadeCompleted);
     }
 
     private void HandleFadeCompleted()
     {
         _explosion.Explode(transform.position);
-
-        NotifyLifeEnded();
+        LifeEnded?.Invoke(this);
     }
 }
