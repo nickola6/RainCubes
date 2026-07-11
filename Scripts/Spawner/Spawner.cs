@@ -1,22 +1,24 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.Pool;
 
-public abstract class Spawner<T> : SpawnerStatsProvider where T : Component
+public abstract class Spawner<T> : SpawnerStatsProvider where T : PlatformActivatedObject
 {
     [SerializeField] private T _prefab;
     [SerializeField] private int _poolCapacity = 10;
     [SerializeField] private int _poolMaxSize = 20;
+    [SerializeField] private float _fallTimeout = 10f;
 
     private ObjectPool<T> _pool;
 
     public override int ActiveCount => Pool.CountActive;
-
     private ObjectPool<T> Pool => _pool ??= CreatePool();
 
     protected T Spawn()
     {
         T instance = Pool.Get();
         NotifyStatsChanged();
+        StartCoroutine(FallTimeoutRoutine(instance));
 
         return instance;
     }
@@ -55,6 +57,7 @@ public abstract class Spawner<T> : SpawnerStatsProvider where T : Component
     {
         TotalSpawnedCount++;
         instance.gameObject.SetActive(true);
+
         OnGet(instance);
     }
 
@@ -62,5 +65,13 @@ public abstract class Spawner<T> : SpawnerStatsProvider where T : Component
     {
         OnRelease(instance);
         instance.gameObject.SetActive(false);
+    }
+
+    private IEnumerator FallTimeoutRoutine(T instance)
+    {
+        yield return new WaitForSeconds(_fallTimeout);
+
+        if (instance.gameObject.activeSelf)
+            Release(instance);
     }
 }

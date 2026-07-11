@@ -15,6 +15,17 @@ public class CubeSpawner : Spawner<Cube>
         StartCoroutine(SpawnRoutine());
     }
 
+    protected override void OnGet(Cube cube)
+    {
+        cube.ResetState();
+        cube.LifeEnded += HandleLifeEnded;
+    }
+
+    protected override void OnRelease(Cube cube)
+    {
+        cube.LifeEnded -= HandleLifeEnded;
+    }
+
     private IEnumerator SpawnRoutine()
     {
         WaitForSeconds wait = new WaitForSeconds(_repeatRate);
@@ -28,9 +39,11 @@ public class CubeSpawner : Spawner<Cube>
         }
     }
 
-    private void HandleLifeEnded(Cube cube)
+    private void HandleLifeEnded(PlatformActivatedObject platformActivatedObject)
     {
+        var cube = (Cube)platformActivatedObject;
         CubeDestroyed?.Invoke(cube.transform.position);
+
         Release(cube);
     }
 
@@ -46,16 +59,5 @@ public class CubeSpawner : Spawner<Cube>
         float positionZ = position.z + UnityEngine.Random.Range(MinPossiblePosition, size.z);
 
         return new Vector3(positionX, positionY, positionZ);
-    }
-
-    protected override void OnGet(Cube cube)
-    {
-        cube.ResetState(Color.white);
-        cube.LifeEnded += HandleLifeEnded;
-    }
-
-    protected override void OnRelease(Cube cube)
-    {
-        cube.LifeEnded -= HandleLifeEnded;
     }
 }

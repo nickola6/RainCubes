@@ -10,6 +10,7 @@ public class SpawnerStatsView : MonoBehaviour
     private void OnEnable()
     {
         _spawner.StatsChanged += UpdateView;
+
         UpdateView();
     }
 

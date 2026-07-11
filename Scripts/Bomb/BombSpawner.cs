@@ -10,7 +10,7 @@ public class BombSpawner : Spawner<Bomb>
 
     protected override void OnGet(Bomb bomb)
     {
-        bomb.ResetState(Color.black);
+        bomb.ResetState();
         bomb.LifeEnded += HandleLifeEnded;
     }
 
@@ -19,8 +19,8 @@ public class BombSpawner : Spawner<Bomb>
         bomb.LifeEnded -= HandleLifeEnded;
     }
 
-    private void HandleLifeEnded(Cube cube)
+    private void HandleLifeEnded(PlatformActivatedObject platformActivatedObject)
     {
-        Release((Bomb)cube);
+        Release((Bomb)platformActivatedObject);
     }
 }

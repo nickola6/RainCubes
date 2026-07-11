@@ -11,9 +11,10 @@ GameObject:
   - component: {fileID: 411027188408986396}
   - component: {fileID: 2058444017026299493}
   - component: {fileID: 5722654929700014956}
+  - component: {fileID: 2248817168389896500}
   - component: {fileID: 2599374112789089346}
   - component: {fileID: 6913967383827897101}
-  - component: {fileID: 2248817168389896500}
+  - component: {fileID: 7497923309566896657}
   m_Layer: 0
   m_Name: Cube
   m_TagString: Untagged
@@ -86,6 +87,33 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!54 &2248817168389896500
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 124245868067114740}
+  serializedVersion: 4
+  m_Mass: 1
+  m_Drag: 0
+  m_AngularDrag: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 1
+  m_IsKinematic: 0
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 0
 --- !u!65 &2599374112789089346
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -119,30 +147,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 27698debda127b34cb6dafe38a6c20be, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!54 &2248817168389896500
-Rigidbody:
+--- !u!114 &7497923309566896657
+MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 124245868067114740}
-  serializedVersion: 4
-  m_Mass: 1
-  m_Drag: 0
-  m_AngularDrag: 0.05
-  m_CenterOfMass: {x: 0, y: 0, z: 0}
-  m_InertiaTensor: {x: 1, y: 1, z: 1}
-  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ImplicitCom: 1
-  m_ImplicitTensor: 1
-  m_UseGravity: 1
-  m_IsKinematic: 0
-  m_Interpolate: 0
-  m_Constraints: 0
-  m_CollisionDetection: 0
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 11f7eea1a89c19a4a903fb8145b98451, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
