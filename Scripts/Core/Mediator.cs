@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class Converter : MonoBehaviour
+public class Mediator : MonoBehaviour
 {
     [SerializeField] private CubeSpawner _cubeSpawner;
     [SerializeField] private BombSpawner _bombSpawner;
