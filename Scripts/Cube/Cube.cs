@@ -1,97 +1,43 @@
-using System;
 using System.Collections;
 using UnityEngine;
 
-[RequireComponent(typeof(Rigidbody))]
 [RequireComponent(typeof(Renderer))]
-public class Cube : MonoBehaviour
+[RequireComponent(typeof(CubeColorEffect))]
+public class Cube : PlatformActivatedObject
 {
-    private const float MinActiveLifeTime = 2f;
-    private const float MaxActiveLifeTime = 5f;
+    private const float MinActiveLifetime = 2f;
+    private const float MaxActiveLifetime = 5f;
 
-    [SerializeField] private float _fallTimeout = 10f;
+    private CubeColorEffect _colorEffect;
 
-    protected Rigidbody _rigidbody;
-    protected Renderer _renderer;
-    protected bool _isActive;
-
-    private Coroutine _fallTimeoutCoroutine;
-
-    public event Action<Cube> LifeEnded;
-
-    protected virtual void Awake()
+    protected override void Awake()
     {
-        _rigidbody = GetComponent<Rigidbody>();
-        _renderer = GetComponent<Renderer>();
+        base.Awake();
+
+        _colorEffect = GetComponent<CubeColorEffect>();
     }
 
-    private void OnCollisionEnter(Collision collision)
+    public override void ResetState()
     {
-        if (_isActive)
-            return;
+        base.ResetState();
 
-        if (collision.gameObject.TryGetComponent(out Platform _))
-            Activate();
+        _colorEffect.ResetColor();
     }
 
-    public virtual void ResetState(Color baseColor)
+    protected override void OnActivated()
     {
-        _isActive = false;
-        _renderer.material.color = baseColor;
-        _rigidbody.velocity = Vector3.zero;
-        _rigidbody.angularVelocity = Vector3.zero;
+        _colorEffect.ApplyRandomColor();
+        float lifetime = Random.Range(MinActiveLifetime, MaxActiveLifetime);
 
-        StopFallTimeoutRoutine();
-
-        _fallTimeoutCoroutine = StartCoroutine(FallTimeoutRoutine());
+        StartCoroutine(LifeRoutine(lifetime));
     }
 
-    protected virtual void Activate()
-    {
-        _isActive = true;
-        _renderer.material.color = UnityEngine.Random.ColorHSV();
-
-        StopFallTimeoutRoutine();
-
-        float lifeTime = UnityEngine.Random.Range(MinActiveLifeTime, MaxActiveLifeTime);
-
-        StartCoroutine(LiveRoutine(lifeTime));
-    }
-
-    protected void NotifyLifeEnded()
-    {
-        LifeEnded?.Invoke(this);
-    }
-
-    private IEnumerator LiveRoutine(float delay)
+    private IEnumerator LifeRoutine(float delay)
     {
         WaitForSeconds wait = new WaitForSeconds(delay);
 
-        while (isActiveAndEnabled)
-        {
-            yield return wait;
+        yield return wait;
 
-            NotifyLifeEnded();
-        }
-    }
-
-    private IEnumerator FallTimeoutRoutine()
-    {
-        yield return new WaitForSeconds(_fallTimeout);
-
-        if (_isActive == false)
-            NotifyLifeEnded();
-
-        _fallTimeoutCoroutine = null;
-    }
-
-    private void StopFallTimeoutRoutine()
-    {
-        if (_fallTimeoutCoroutine != null)
-        {
-            StopCoroutine(_fallTimeoutCoroutine);
-
-            _fallTimeoutCoroutine = null;
-        }
+        NotifyLifeEnded();
     }
 }
