@@ -7,8 +7,6 @@ public abstract class PlatformActivatedObject : MonoBehaviour
     protected Rigidbody Rigidbody { get; private set; }
     protected bool IsActivated { get; private set; }
 
-    public event Action<PlatformActivatedObject> LifeEnded;
-
     protected virtual void Awake()
     {
         Rigidbody = GetComponent<Rigidbody>();
@@ -33,15 +31,6 @@ public abstract class PlatformActivatedObject : MonoBehaviour
         Rigidbody.angularVelocity = Vector3.zero;
     }
 
-    public void ForceLifeEnded()
-    {
-        NotifyLifeEnded();
-    }
-
-    protected void NotifyLifeEnded()
-    {
-        LifeEnded?.Invoke(this);
-    }
-
+    public abstract void ForceLifeEnded();
     protected abstract void OnActivated();
 }
